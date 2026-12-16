@@ -1,29 +1,50 @@
-# Rust Naming Analyzer
+# RUST NAMING ANALYZER
 
-**Domain-Specific Language (DSL) Project – Kelas 2D**
+## 1. Identitas Proyek
 
-## Identitas Kelompok
+- **Nama DSL:** Rust Naming Analyzer
+- **Nama Kelompok:** Belum ditentukan
+- **Anggota Kelompok:**
+  1. Muhammad Nafis Idris (251524115)
+  2. Muhammad Rifki Aunur Rahman (251524116) 
+- **Kelas:** 2D
+- **Topik DSL:** Analisis dan validasi konvensi penamaan identifier pada bahasa pemrograman Rust.
 
-| Keterangan | Informasi |
-|---|---|
-| Nama Proyek | Rust Naming Analyzer |
-| Kelas | 2D |
-| Mata Kuliah | Programming Language Pragmatics Praktik |
+## 2. Latar Belakang dan Tujuan
 
-### Anggota Kelompok
+Bagian ini akan menjelaskan permasalahan konsistensi penamaan identifier dalam kode Rust serta tujuan pengembangan Rust Naming Analyzer.
 
-1. Muhammad Nafis Idris – 251524115 
-2. Muhammad Rifki Aunur Rahman – 251524116 
+## 3. Praktik atau Standar Acuan
 
-## Deskripsi Proyek
+- Nama standar/praktik: Akan ditentukan berdasarkan dokumentasi resmi Rust.
+- Sumber referensi: Menunggu finalisasi riset.
+- Ketentuan yang digunakan: Akan dirumuskan berdasarkan jenis identifier Rust.
+- Alasan pemilihan acuan: Akan dijelaskan berdasarkan relevansi standar dengan tujuan DSL.
 
-Rust Naming Analyzer merupakan proyek DSL yang bertujuan untuk memeriksa kesesuaian penamaan identifier pada kode sumber Rust berdasarkan konvensi penamaan Rust.
+## 4. Rancangan DSL
 
-## Teknologi
+Akan menjelaskan karakteristik, pengguna, ruang lingkup, dan contoh sintaks Rust Naming Analyzer.
 
-- Python
-- Lark Parser
+## 5. Grammar DSL
 
-## Status Pengembangan
+Akan berisi grammar DSL menggunakan format Lark.
 
-Proyek masih dalam tahap perancangan grammar DSL dan pengembangan implementasi awal.
+## 6. Rules dan Semantic Analysis
+
+Akan menjelaskan aturan validasi serta proses semantic analysis.
+
+## 7. Implementasi
+
+Implementasi menggunakan Python dan Lark.
+
+## 8. Pengujian
+
+Akan mencakup test cases valid dan tidak valid beserta hasil pengujian.
+
+## 9. Kesimpulan
+
+Akan diisi setelah implementasi dan pengujian selesai.
+
+## 10. Referensi
+
+Akan mencantumkan seluruh sumber resmi yang digunakan.
