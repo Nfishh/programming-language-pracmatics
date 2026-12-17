@@ -1,0 +1,4 @@
+analyzer InvalidStyle {
+    target "src/**/*.rs"
+    rule struct: kebab_case
+}

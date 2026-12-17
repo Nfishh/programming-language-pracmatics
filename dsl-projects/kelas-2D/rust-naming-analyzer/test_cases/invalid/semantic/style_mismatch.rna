@@ -1,0 +1,5 @@
+# Sintaks valid, tetapi aturan struct tidak sesuai konvensi default Rust.
+analyzer StyleMismatch {
+    target "src/**/*.rs"
+    rule struct: snake_case
+}

@@ -1,0 +1,4 @@
+analyzer MinimalConfig {
+    target "src/main.rs"
+    rule function: snake_case
+}

@@ -1,0 +1,4 @@
+analyzer MissingColon {
+    target "src/**/*.rs"
+    rule struct upper_camel
+}

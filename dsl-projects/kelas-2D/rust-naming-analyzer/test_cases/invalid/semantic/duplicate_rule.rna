@@ -1,0 +1,6 @@
+# Sintaks valid, tetapi rule struct didefinisikan dua kali.
+analyzer DuplicateRule {
+    target "src/**/*.rs"
+    rule struct: upper_camel
+    rule struct: upper_camel
+}

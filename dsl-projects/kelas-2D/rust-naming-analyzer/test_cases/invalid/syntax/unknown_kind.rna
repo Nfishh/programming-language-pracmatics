@@ -1,0 +1,4 @@
+analyzer InvalidKind {
+    target "src/**/*.rs"
+    rule class: upper_camel
+}
