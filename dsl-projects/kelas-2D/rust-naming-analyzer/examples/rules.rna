@@ -1,0 +1,17 @@
+# Konfigurasi aturan penamaan default untuk Rust.
+analyzer RustNamingAnalyzer {
+    target "*.rs"
+
+    rule struct: upper_camel
+    rule enum: upper_camel
+    rule enum_variant: upper_camel
+    rule trait: upper_camel
+
+    rule function: snake_case
+    rule method: snake_case
+    rule module: snake_case
+    rule variable: snake_case
+
+    rule constant: screaming_snake_case
+    rule static: screaming_snake_case
+}
