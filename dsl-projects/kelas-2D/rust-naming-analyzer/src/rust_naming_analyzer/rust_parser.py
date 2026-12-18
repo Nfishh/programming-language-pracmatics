@@ -25,14 +25,23 @@ class RustSourceParser:
         except ImportError as exc:
             raise RuntimeError("Dependensi Tree-sitter belum tersedia. Jalankan: pip install -r requirements.txt") from exc
 
+    def parse_tree(self, source: bytes):
+        """Menghasilkan AST Tree-sitter tanpa ekstraksi identifier."""
+        tree = self.parser.parse(source)
+
+        if tree.root_node.has_error:
+            raise RustParseError(
+                "Source Rust mengandung syntax error Tree-sitter."
+            )
+
+        return tree
+
     def parse_file(self, path: str | Path) -> list[Identifier]:
         path = Path(path)
         return self.parse(path.read_bytes())
 
     def parse(self, source: bytes) -> list[Identifier]:
-        tree = self.parser.parse(source)
-        if tree.root_node.has_error:
-            raise RustParseError("Source Rust mengandung syntax error Tree-sitter.")
+        tree = self.parse_tree(source)
         found: list[Identifier] = []
         def walk(node, ancestors):
             t = node.type

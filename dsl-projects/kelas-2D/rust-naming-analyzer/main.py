@@ -32,14 +32,36 @@ def main():
     try:
         rust_parser = RustSourceParser()
         checker = NamingChecker()
-        all_issues, count = [], 0
+        
+        has_issues = False
+
         for path in files:
-            identifiers = rust_parser.parse_file(path); count += len(identifiers)
-            all_issues.extend(checker.check(identifiers, config))
+            identifiers = rust_parser.parse_file(path)
+            
+            # Analisis hanya untuk file yang sedang diproses
+            issues = checker.check(identifiers, config)
+            
+
+            print("\n" + "=" * 65)
+            print(f"FILE: {path.relative_to(ROOT)}")
+            print("=" * 65)
+
+            # Cetak laporan file ini saja
+            print(
+                format_report(
+                    config.name,
+                    1,
+                    len(identifiers),
+                    issues
+                )
+            )
+
+            if issues:
+                has_issues = True
+
+        return 1 if has_issues else 0
     except (RuntimeError, ValueError, OSError) as exc:
         print(f"[ANALYSIS ERROR] {exc}", file=sys.stderr); return 2
-    print(format_report(config.name, len(files), count, all_issues))
-    return 1 if all_issues else 0
 
 if __name__ == "__main__":
     raise SystemExit(main())
