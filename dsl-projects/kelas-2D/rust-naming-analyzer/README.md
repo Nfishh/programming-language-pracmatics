@@ -93,6 +93,46 @@ Style yang tersedia adalah `upper_camel`, `snake_case`, dan `screaming_snake_cas
 
 Grammar ditulis menggunakan Lark pada file `grammar.lark`. Grammar memvalidasi bentuk deklarasi analyzer, target, jenis rule, dan style yang dikenal. Grammar awal disediakan pada file tersebut dan contoh konfigurasi tersedia di direktori `test_cases/`.
 
+```
+// Grammar awal untuk konfigurasi Rust Naming Analyzer (.rna).
+// Validasi kecocokan style dan kelengkapan rule dilakukan pada semantic analysis.
+
+start: analyzer
+
+analyzer: "analyzer" NAME "{" statement* "}"
+
+?statement: target_stmt
+          | rule_stmt
+
+target_stmt: "target" STRING
+rule_stmt: "rule" KIND ":" STYLE
+
+KIND: "struct"
+    | "enum"
+    | "enum_variant"
+    | "trait"
+    | "function"
+    | "method"
+    | "module"
+    | "variable"
+    | "constant"
+    | "static"
+
+STYLE: "upper_camel"
+     | "snake_case"
+     | "screaming_snake_case"
+
+NAME: /[A-Za-z_][A-Za-z0-9_]*/
+STRING: ESCAPED_STRING
+
+%import common.ESCAPED_STRING
+%import common.WS
+%ignore WS
+%ignore /#[^\n]*/
+%ignore /\/\/[^\n]*/
+
+```
+
 Grammar hanya bertanggung jawab terhadap validitas sintaks. Kelengkapan dan konsistensi aturan diperiksa pada tahap semantic analysis.
 
 ## 6. Rules dan Semantic Analysis
